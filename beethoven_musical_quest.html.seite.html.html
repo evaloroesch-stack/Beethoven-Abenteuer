@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#172b35">
+<title>Beethoven – The Musical Quest</title>
+<style>
+:root{--ink:#172b35;--deep:#10232d;--panel:#203c46;--panel2:#294b54;--cream:#fff2cf;--gold:#f2c45e;--mint:#9ed8b2;--red:#ed8b78;--muted:#c3d0c8;--line:#58716f}
+*{box-sizing:border-box} body{margin:0;background:#142a32;color:var(--cream);font-family:Verdana,Arial,sans-serif;line-height:1.5}
+button,input{font:inherit} button{cursor:pointer}
+.shell{max-width:1120px;margin:auto;padding:18px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 0 18px}
+.brand{font-weight:900;letter-spacing:2px;color:var(--gold);font-size:clamp(20px,4vw,30px);text-shadow:3px 3px #714d38}
+.brand small{display:block;color:var(--cream);font-size:10px;letter-spacing:4px;text-shadow:none}
+.topstats{display:flex;gap:8px;flex-wrap:wrap}.pill{background:#294650;border:2px solid #58716f;border-radius:999px;padding:7px 12px;font-size:12px}
+.hero{border:3px solid #58716f;border-radius:18px;overflow:hidden;background:linear-gradient(180deg,#386b69 0%,#6e9a79 47%,#34584c 48%,#203d3d 100%);min-height:220px;position:relative;padding:22px;display:flex;align-items:end}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,28,34,.72),transparent 80%)}
+.hero:after{content:"";position:absolute;right:6%;bottom:0;width:180px;height:135px;background:linear-gradient(90deg,#d9a95c 0 18%,#8c604b 18% 82%,#d9a95c 82%);clip-path:polygon(0 100%,0 28%,18% 28%,18% 10%,50% 0,82% 10%,82% 28%,100% 28%,100% 100%);image-rendering:pixelated;filter:drop-shadow(5px 5px #172b35)}
+.hero-content{position:relative;z-index:1;max-width:640px}.eyebrow{color:var(--gold);font-weight:bold;text-transform:uppercase;letter-spacing:2px;font-size:11px}
+h1{font-size:clamp(27px,5vw,46px);line-height:1.08;margin:6px 0 10px}h2{font-size:24px;margin:0 0 8px}h3{font-size:17px;margin:0 0 8px;color:var(--gold)}
+p{margin:8px 0}.muted{color:var(--muted);font-size:13px}
+.panel{background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:18px;margin:16px 0;box-shadow:0 6px 0 #0b1c22}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.level-card{background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:14px;text-align:left;color:var(--cream);min-height:150px;transition:.15s}
+.level-card:hover:not(:disabled){transform:translateY(-3px);border-color:var(--gold)}
+.level-card:disabled{opacity:.48;cursor:not-allowed;filter:grayscale(.7)}
+.level-icon{font-size:34px;display:block;margin-bottom:6px}
+.progress{height:12px;background:#10232d;border-radius:20px;overflow:hidden;border:1px solid #58716f}.progress span{display:block;height:100%;background:var(--mint);width:0;transition:width .25s}
+.btn{border:0;border-radius:10px;background:var(--gold);color:#26343a;font-weight:800;padding:11px 16px;box-shadow:0 4px 0 #9c7437}
+.btn.secondary{background:#9ed8b2;box-shadow:0 4px 0 #54856a}.btn.ghost{background:transparent;color:var(--cream);border:2px solid #829b91;box-shadow:none}.btn:disabled{opacity:.4;cursor:not-allowed}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+input[type=text]{width:100%;padding:12px;border-radius:9px;border:2px solid #81978d;background:#fdf4d9;color:#1b3037}
+.option{display:flex;gap:10px;align-items:flex-start;background:#2b4d56;border:1px solid #668079;border-radius:10px;padding:10px;margin:8px 0;cursor:pointer}
+.option input{margin-top:5px;accent-color:#e7bd57}
+.feedback{padding:11px;border-radius:10px;margin-top:12px;background:#18333a;border:1px solid #68847b}
+.good{color:#a7e6b5}.bad{color:#ffb3a5}
+.story{font-size:15px;line-height:1.7;background:#f8edcc;color:#29363a;padding:17px;border-radius:12px;border:4px solid #d5ad61;box-shadow:inset 0 0 0 2px #fff8df}
+.story strong{color:#80552b}
+.quest-head{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.mapline{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}.mapdot{width:26px;height:26px;border-radius:7px;background:#42605c;border:2px solid #718a7d;display:grid;place-items:center;font-size:12px}.mapdot.done{background:#4b8668;border-color:#a5ddb0}.mapdot.current{border-color:var(--gold);box-shadow:0 0 0 2px #9b773c}
+.badge-row{display:flex;gap:8px;flex-wrap:wrap}.badge{background:#344f55;border:1px solid #a68a51;padding:7px 10px;border-radius:9px;font-size:12px}
+.art{height:125px;border-radius:12px;margin:12px 0;background:linear-gradient(#6c9e9a 0 55%,#416b57 55%);position:relative;overflow:hidden;border:2px solid #789487}
+.art .sun{position:absolute;right:13%;top:13px;width:28px;height:28px;background:#f8d77c;border-radius:50%;box-shadow:0 0 0 8px #f8d77c33}
+.art .mount{position:absolute;bottom:40px;width:0;height:0;border-left:75px solid transparent;border-right:75px solid transparent;border-bottom:85px solid #527b6b}
+.art .mount.m2{left:28%;border-bottom-color:#416b60;transform:scale(1.2)}
+.art .house{position:absolute;bottom:0;right:12%;width:95px;height:62px;background:#d5a45d;border:5px solid #75563f}
+.art .house:before{content:"";position:absolute;left:-12px;top:-30px;border-left:52px solid transparent;border-right:52px solid transparent;border-bottom:32px solid #8a5545}
+.art .door{position:absolute;bottom:0;left:36px;width:19px;height:33px;background:#684638}
+.art .tree{position:absolute;bottom:0;left:12%;width:18px;height:42px;background:#6c4a35}
+.art .tree:before{content:"";position:absolute;left:-18px;top:-28px;width:54px;height:44px;background:#35634e;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.art .music{position:absolute;right:32%;top:25px;font-size:28px}
+.small{font-size:12px}.hidden{display:none!important}
+footer{text-align:center;color:#91aaa0;font-size:11px;padding:24px 8px}
+hr{border:0;border-top:1px solid #58716f;margin:18px 0}
+@media(max-width:600px){.shell{padding:12px}.hero{min-height:250px}.hero:after{right:-20px;opacity:.65}.panel{padding:14px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header>
+  <div class="brand">BEETHOVEN <small>THE MUSICAL QUEST</small></div>
+  <div class="topstats"><span class="pill" id="xpPill">⭐ 0 XP</span><span class="pill" id="fragmentPill">🎼 0 / 5 Fragmente</span></div>
+</header>
+<section class="hero" id="hero">
+ <div class="hero-content">
+  <div class="eyebrow">Eine musikalische Zeitreise</div>
+  <h1>Rette die Musikgeschichte!</h1>
+  <p>Fünf Musikfragmente sind verschwunden. Reise durch Beethovens Leben, löse Rätsel und bringe die Musik zurück.</p>
+  <button class="btn" onclick="startGame()">Abenteuer starten</button>
+ </div>
+</section>
+<section class="panel" id="intro">
+ <h2>Dein Auftrag</h2>
+ <p>Professor Melodia braucht deine Hilfe. Ein Fehler im Zeitreise-Archiv hat wichtige Erinnerungen an Ludwig van Beethoven gelöscht. In fünf Zeitepochen findest du Texte, Bilderrätsel, Geheimschriften und knifflige Aufgaben.</p>
+ <p class="muted">Spiele allein und in deinem Tempo. Lies zuerst die Infotexte. Bei jeder Aufgabe kannst du einen Tipp öffnen. Dein Fortschritt wird auf diesem Gerät gespeichert.</p>
+ <label for="playerName" class="small">Dein Spielername (frei wählbar, keine persönlichen Daten):</label>
+ <input id="playerName" type="text" maxlength="16" placeholder="z. B. Klangforscher" style="margin-top:6px">
+</section>
+<section class="panel hidden" id="mapPanel">
+ <div class="quest-head"><div><div class="eyebrow">Zeitreise-Archiv</div><h2 id="welcome">Wähle dein nächstes Gebiet</h2></div><button class="btn ghost" onclick="resetGame()">Spiel zurücksetzen</button></div>
+ <div class="progress"><span id="overallProgress"></span></div>
+ <p class="muted" id="progressText">0 von 15 Aufgaben geschafft</p>
+ <div class="grid" id="levelGrid"></div>
+ <div class="badge-row" id="badgeRow"></div>
+</section>
+<section class="panel hidden" id="gatePanel">
+ <div class="eyebrow">Das nächste Zeittor</div>
+ <h2 id="gateTitle">Ein Passwort wird benötigt</h2>
+ <div class="story" id="gateStory">Du hast das vorige Gebiet gemeistert. Gib das Lösungswort ein, das du dort erhalten hast.</div>
+ <label for="gateInput" class="small">Lösungswort</label>
+ <input id="gateInput" type="text" placeholder="Passwort eingeben" style="margin-top:6px">
+ <div class="actions"><button class="btn" onclick="checkGate()">Tor öffnen</button><button class="btn ghost" onclick="backToMap()">Zur Karte</button></div>
+ <div id="gateFeedback" aria-live="polite"></div>
+</section>
+<section class="panel hidden" id="gamePanel">
+ <div class="quest-head">
+  <div><div class="eyebrow" id="levelEyebrow"></div><h2 id="taskTitle"></h2></div>
+  <span class="pill" id="taskCounter"></span>
+ </div>
+ <div class="mapline" id="taskDots"></div>
+ <div class="art" id="sceneArt"><span class="sun"></span><span class="mount"></span><span class="mount m2"></span><span class="house"><span class="door"></span></span><span class="tree"></span><span class="music">♪</span></div>
+ <div class="story" id="taskStory"></div>
+ <div id="taskBody" style="margin-top:16px"></div>
+ <div class="actions">
+  <button class="btn ghost" id="hintBtn" onclick="showHint()">💡 Tipp anzeigen</button>
+  <button class="btn" id="checkBtn" onclick="checkAnswer()">Antwort prüfen</button>
+ </div>
+ <div id="feedback" aria-live="polite"></div>
+ <div class="actions hidden" id="nextActions"><button class="btn secondary" onclick="nextTask()">Weiter ➜</button><button class="btn ghost" onclick="backToMap()">Zur Karte</button></div>
+</section>
+<section class="panel hidden" id="finalPanel">
+ <div class="eyebrow">Mission erfüllt</div><h2>Die Musik ist zurück! 🎉</h2>
+ <div class="story"><p>Professor Melodia lächelt: „Du hast die fünf Musikfragmente gefunden. Beethoven und seine Musik sind wieder im Zeitreise-Archiv. Du hast nicht nur Rätsel gelöst, sondern eine ganze Lebensgeschichte rekonstruiert!“</p><p><strong>Die Freude ist wieder in der Welt!</strong></p></div>
+ <h3 style="margin-top:18px">Deine Abenteuerbilanz</h3><div id="finalStats"></div>
+ <button class="btn" onclick="backToMap()">Zur Abenteuerkarte</button>
+</section>
+<footer>Ein Lernabenteuer über Ludwig van Beethoven und die Wiener Klassik · Spielstand bleibt lokal auf diesem Gerät gespeichert.</footer>
+</div>
+<script>
+const levels = [
+ {name:"Das Geheimnis von Bonn",place:"Bonn · 1770–1784",icon:"🏠",fragment:"Wurzel-Fragment",gateWord:"BONN",story:"Professor Melodia: „Hier beginnt Beethovens Geschichte. Finde heraus, wo er geboren wurde, wer ihn musikalisch prägte und wie früh seine Begabung sichtbar wurde.“",tasks:[
+  {title:"1. Die Stadt auf der Karte",type:"scramble",story:"Die Zeitmaschine ist in Bonn gelandet. Der Ortsname ist durcheinandergeraten. Im Lesetext erfährst du, dass Beethoven im Dezember 1770 in einer Stadt am Rhein geboren wurde. Er wurde am 17. Dezember getauft; sein genaues Geburtsdatum ist nicht sicher überliefert.",prompt:"Ordne die Buchstaben richtig. Welche Stadt ist gesucht?",letters:"N · O · B · N",answer:"BONN",hint:"Die Stadt liegt am Rhein und hat vier Buchstaben.",success:"Richtig! Beethoven wurde in Bonn geboren. Das erste Archivfeld leuchtet auf.",xp:10},
+  {title:"2. Wer war wer?",type:"match",story:"Ludwig stammte aus einer Musikerfamilie. Sein Vater Johann war Sänger an der kurfürstlichen Hofkapelle. Sein Großvater Ludwig war Kapellmeister. Der Hoforganist Christian Gottlob Neefe wurde ein wichtiger Lehrer und Förderer des Jungen.",prompt:"Ordne jede Person ihrer Tätigkeit zu.",pairs:[["Johann van Beethoven","Sänger an der Hofkapelle"],["Großvater Ludwig","Kapellmeister"],["Christian Gottlob Neefe","Hoforganist und Lehrer"]],answer:"Johann van Beethoven|Sänger an der Hofkapelle;Großvater Ludwig|Kapellmeister;Christian Gottlob Neefe|Hoforganist und Lehrer",hint:"Achte auf die drei Berufe im Infotext: Sänger, Kapellmeister und Hoforganist.",success:"Sehr gut! Neefe förderte Beethoven als Lehrer. Du hast die Personen richtig zugeordnet.",xp:10},
+  {title:"3. Das Zahlenarchiv",type:"order",story:"Im Archiv liegen drei Ereignisse. Ihre Jahreszahlen sind verschwommen. Im Text steht: Taufe 1770, erstes gedrucktes Werk 1782 und Ernennung zum stellvertretenden Hoforganisten 1784.",prompt:"Bringe die Ereignisse vom frühesten zum spätesten. Tippe die Karten in der richtigen Reihenfolge an.",items:["Beethoven wird stellvertretender Hoforganist (1784)","Beethoven wird getauft (1770)","Ein erstes Werk Beethovens erscheint im Druck (1782)"],correctOrder:[1,2,0],answer:"1770 – 1782 – 1784",hint:"Beginne mit dem kleinsten Jahr. Danach folgt 1782 und zuletzt 1784.",success:"Die Zeitlinie ist wiederhergestellt: 1770, 1782, 1784!",xp:15}
+ ]},
+ {name:"Die Welt der Klassik",place:"Wien · um 1800",icon:"🎼",fragment:"Klassik-Fragment",gateWord:"KLASSIK",story:"Professor Melodia: „Du bist in einem Wiener Musiksalon. Drei berühmte Komponisten prägten die Wiener Klassik. Finde heraus, was ihre Musik verbindet.“",tasks:[
+  {title:"1. Die drei Meister",type:"match",story:"Joseph Haydn, Wolfgang Amadeus Mozart und Ludwig van Beethoven werden besonders mit der Wiener Klassik verbunden. Haydn schrieb unter anderem Oratorien wie „Die Schöpfung“. Mozart war ein musikalisches Wunderkind. Beethoven komponierte später die 9. Sinfonie.",prompt:"Ordne den Hinweis dem richtigen Komponisten zu.",pairs:[["„Die Schöpfung“","Joseph Haydn"],["Musikalisches Wunderkind","Wolfgang Amadeus Mozart"],["Komponist der 9. Sinfonie","Ludwig van Beethoven"]],answer:"„Die Schöpfung“|Joseph Haydn;Musikalisches Wunderkind|Wolfgang Amadeus Mozart;Komponist der 9. Sinfonie|Ludwig van Beethoven",hint:"Haydn: „Die Schöpfung“. Mozart: Wunderkind. Beethoven: 9. Sinfonie.",success:"Die drei Meister sind wieder vereint!",xp:10},
+  {title:"2. Das Streichquartett-Bildrätsel",type:"image",story:"Ein Streichquartett besteht normalerweise aus vier Streichinstrumenten: zwei Violinen, einer Bratsche und einem Violoncello. In diesem Rätsel sind einige Instrumente als Symbole versteckt.",prompt:"Wähle genau die vier Instrumente, die zu einem Streichquartett gehören.",choices:["🎻 Violine I","🎺 Trompete","🎻 Bratsche","🎻 Violoncello","🪈 Querflöte","🎻 Violine II"],correct:["🎻 Violine I","🎻 Bratsche","🎻 Violoncello","🎻 Violine II"],answer:"Violine I, Bratsche, Violoncello, Violine II",hint:"Alle vier gehören zur Familie der Streichinstrumente. Eine Trompete und eine Querflöte gehören nicht dazu.",success:"Treffer! Zwei Violinen, eine Bratsche und ein Violoncello bilden ein Streichquartett.",xp:15},
+  {title:"3. Der Code der Klassik",type:"code",story:"Die Musik der Wiener Klassik wirkt häufig klar und ausgewogen. Typisch sind übersichtliche Formen, prägnante Melodien und Instrumentalmusik. Sinfonien und Streichquartette waren wichtige Gattungen. Die Musik konnte trotzdem starke Gefühle und Kontraste ausdrücken.",prompt:"Vier Aussagen passen zum Text. Schreibe die Nummern der passenden Aussagen hintereinander – in aufsteigender Reihenfolge.",choices:["1. Klare und übersichtliche musikalische Formen","2. Ausgewogene Melodien und Begleitungen","3. Musik wird ausschließlich von Schlagzeugen gespielt","4. Sinfonien und Streichquartette sind wichtige Musikformen","5. Es gibt keine Unterschiede zwischen laut und leise","6. Instrumentalmusik spielt eine wichtige Rolle"],correctCode:"1246",answer:"1246",hint:"Richtig sind 1, 2, 4 und 6. Die Musik ist nicht nur Schlagzeugmusik und kennt durchaus Lautstärkeunterschiede.",success:"Der Klassik-Code stimmt! Du hast die Merkmale der Epoche erkannt.",xp:15}
+ ]},
+ {name:"Ein neues Leben in Wien",place:"Wien · ab 1792",icon:"🏛️",fragment:"Wien-Fragment",gateWord:"WIEN",story:"Professor Melodia: „Beethoven ist nach Wien gezogen. Dort will er sich als Pianist und Komponist einen Namen machen. Doch wie gelang ihm das?“",tasks:[
+  {title:"1. Die Reise durch die Zeit",type:"order",story:"Beethoven wurde 1770 in Bonn geboren. 1787 reiste er erstmals nach Wien, kehrte aber wegen der Krankheit seiner Mutter zurück. Im November 1792 zog er dauerhaft nach Wien. Dort nahm er unter anderem Unterricht bei Joseph Haydn.",prompt:"Ordne die Ereignisse chronologisch – vom frühesten zum spätesten.",items:["Beethoven zieht dauerhaft nach Wien (1792)","Beethoven wird in Bonn geboren (1770)","Beethoven reist zum ersten Mal nach Wien (1787)"],correctOrder:[1,2,0],answer:"1770 – 1787 – 1792",hint:"Achte auf die Jahreszahlen in Klammern.",success:"Richtig sortiert! Die erste Reise nach Wien fand 1787 statt, der dauerhafte Umzug 1792.",xp:15},
+  {title:"2. Das Mäzen-Rätsel",type:"decision",story:"In Wien unterstützten wohlhabende und adelige Menschen Musiker. Solche Unterstützer nannte man Mäzene. Beethoven verdiente außerdem Geld mit Konzerten, Unterricht und dem Verkauf seiner Kompositionen. Er wurde besonders als Pianist bekannt.",prompt:"Du bist Beethoven und möchtest ein neues Werk schreiben. Eine wohlhabende Person bietet dir Geld und Unterstützung an, damit du komponieren kannst. Wie nennt man diese Person?",choices:["Mäzen","Dirigent","Instrumentenbauer"],correct:"Mäzen",answer:"MÄZEN",hint:"Das Wort beginnt mit M. Es bezeichnet jemanden, der Kunst und Künstler unterstützt.",success:"Genau! Ein Mäzen unterstützt Künstler, häufig auch finanziell.",xp:10},
+  {title:"3. Der Brief aus Wien",type:"decision",story:"Stell dir vor, du liest eine Nachricht aus Beethovens Wiener Zeit. Der folgende Brief ist für das Lernspiel erfunden und kein historisches Original: „Ich möchte meine Fähigkeiten als Komponist weiterentwickeln. Ich erhalte Unterricht bei Joseph Haydn und hoffe, in Wien meinen eigenen Weg zu finden.“",prompt:"Welche drei Aussagen passen zum Text und zu den historischen Informationen?",choices:["Beethoven wollte sich musikalisch weiterentwickeln.","Beethoven zog nach Wien, um Bauer zu werden.","Beethoven erhielt Unterricht bei Joseph Haydn.","Beethoven wollte als Musiker erfolgreich sein.","Beethoven wollte nie wieder Klavier spielen."],correct:["Beethoven wollte sich musikalisch weiterentwickeln.","Beethoven erhielt Unterricht bei Joseph Haydn.","Beethoven wollte als Musiker erfolgreich sein."],answer:"Aussagen 1, 3 und 4",hint:"Der Brief spricht von Unterricht, Komponieren und einem eigenen musikalischen Weg.",success:"Du hast die Absichten Beethovens richtig erkannt.",xp:15}
+ ]},
+ {name:"Wenn die Musik verstummt",place:"Wien · ab den 1790er-Jahren",icon:"🌙",fragment:"Klang-Fragment",gateWord:"KLANG",story:"Professor Melodia: „Beethoven erlebt eine schwere Herausforderung: Er hört immer schlechter. Entdecke, wie er damit umging und weshalb er trotzdem weiterkomponierte.“",tasks:[
+  {title:"1. Wahrheit oder Zeitreise-Lüge?",type:"truefalse",story:"Beethovens Hörprobleme begannen in den 1790er-Jahren und verschlimmerten sich über viele Jahre. 1802 schrieb er das Heiligenstädter Testament. Später halfen Konversationshefte bei Gesprächen mit anderen Menschen.",prompt:"Entscheide bei jeder Aussage, ob sie richtig oder falsch ist.",statements:[["Beethoven bemerkte erste Hörprobleme in den 1790er-Jahren.",true],["Beethoven gab wegen seiner Hörprobleme sofort das Komponieren auf.",false],["Das Heiligenstädter Testament entstand 1802.",true],["Konversationshefte halfen bei Gesprächen.",true],["Beethoven konnte sein Gehör vollständig wiedererlangen.",false]],answer:"Richtig – Falsch – Richtig – Richtig – Falsch",hint:"Der Hörverlust war ein langer Prozess. Beethoven komponierte trotz seiner zunehmenden Schwerhörigkeit weiter.",success:"Gut geprüft! Die Aussagen stimmen mit dem historischen Text überein.",xp:15},
+  {title:"2. Die geheime Nachricht",type:"cipher",story:"Beethovens Gesprächspartner schrieben später häufig in Konversationshefte, damit er ihre Fragen lesen konnte. Im Archiv ist eine Nachricht nur noch als Zahlenfolge erhalten. A steht für 1, B für 2, C für 3 und so weiter.",prompt:"Entschlüssle die Zahlenfolge. Welche Nachricht entsteht?",cipher:"18 – 5 – 4 – 5 – 14",answer:"REDEN",hint:"18 = R, 5 = E, 4 = D, 5 = E, 14 = N.",success:"Richtig: REDEN. Die Konversationshefte machten schriftliche Gespräche möglich.",xp:15},
+  {title:"3. Eine wichtige Entscheidung",type:"decision",story:"Beethoven konnte immer schlechter hören. Trotzdem komponierte er weiter. Er konnte Musik innerlich vorstellen und hatte über viele Jahre musikalische Erfahrung gesammelt.",prompt:"Welche Erklärung beschreibt am besten, wie Beethoven trotz seiner Hörprobleme weiterkomponieren konnte?",choices:["Er konnte Musik innerlich vorstellen und mit seinem musikalischen Wissen arbeiten.","Er hatte seine Hörprobleme nur erfunden.","Er komponierte nur noch Musik für Menschen, die nicht hören konnten."],correct:"Er konnte Musik innerlich vorstellen und mit seinem musikalischen Wissen arbeiten.",answer:"Musik innerlich vorstellen",hint:"Denke daran: Komponieren bedeutet auch, Musik im Kopf zu entwickeln und aufzuschreiben.",success:"Genau! Beethoven konnte musikalische Ideen innerlich entwickeln und notieren.",xp:10}
+ ]},
+ {name:"Die letzte Sinfonie",place:"Wien · 1824–1827",icon:"🎹",fragment:"Freude-Fragment",gateWord:"FREUDE",story:"Professor Melodia: „Du hast fast alle Erinnerungen zurückgebracht. Jetzt warten Beethovens berühmte Werke und die letzte große Herausforderung auf dich.“",tasks:[
+  {title:"1. Das Werkstatt-Bilderrätsel",type:"match",story:"Beethovens Musik ist bis heute berühmt. Die 5. Sinfonie beginnt mit einem markanten Motiv aus vier Tönen. Die 9. Sinfonie enthält im letzten Satz einen Chor mit Solostimmen. „Für Elise“ ist ein bekanntes Klavierstück. Die Klaviersonate Nr. 14 erhielt später den Beinamen „Mondscheinsonate“.",prompt:"Ordne jedes Werk der passenden Beschreibung zu.",pairs:[["5. Sinfonie","Berühmtes Motiv aus vier Tönen"],["9. Sinfonie","Im letzten Satz erklingt ein Chor"],["Für Elise","Bekanntes Klavierstück"],["Mondscheinsonate","Beiname der Klaviersonate Nr. 14"]],answer:"5. Sinfonie|Berühmtes Motiv aus vier Tönen;9. Sinfonie|Im letzten Satz erklingt ein Chor;Für Elise|Bekanntes Klavierstück;Mondscheinsonate|Beiname der Klaviersonate Nr. 14",hint:"Die 9. hat den Chor. Für Elise ist ein Klavierstück. Die Mondscheinsonate ist die Klaviersonate Nr. 14.",success:"Die Werke sind richtig zugeordnet. Das letzte Archivfeld öffnet sich.",xp:15},
+  {title:"2. Die Ode an die Freude",type:"fill",story:"Im letzten Satz von Beethovens 9. Sinfonie erklingen Chor und Solostimmen. Sie singen einen Text aus Friedrich Schillers Gedicht „An die Freude“. Die Sinfonie wurde am 7. Mai 1824 in Wien uraufgeführt.",prompt:"Setze die Wörter aus der Wortbank in die Lücken ein.",wordbank:["Freude","neunten","1824"],fillText:"Schillers Gedicht heißt „An die ____“. Beethoven verwendete den Text im letzten Satz seiner ____ Sinfonie. Die Uraufführung fand im Jahr ____ statt.",answer:"Freude|neunten|1824",hint:"Der Titel des Gedichts enthält das gesuchte Gefühl. Die Sinfonie trägt die Nummer 9.",success:"Richtig! Freude – neunten – 1824. Du hast die letzte Erinnerung wiedergefunden.",xp:15},
+  {title:"3. Der finale Bosskampf",type:"final",story:"Der Wächter der Musikgeschichte stellt dir fünf Fragen. Jede richtige Antwort gibt dir einen Buchstaben. Setze die Buchstaben in der richtigen Reihenfolge zusammen und öffne das Zeitreise-Archiv!",prompt:"Beantworte die sechs Fragen. Die Anfangsbuchstaben der Antworten ergeben das letzte Passwort.",questions:[["Wie lautet Schillers Vorname?","Friedrich"],["An welchem Fluss liegt Bonn?","Rhein"],["Wie heißt Beethovens 3. Sinfonie mit Beinamen?","Eroica"],["Wie nennt man die erste öffentliche Aufführung eines Werkes?","Uraufführung"],["In welchem Monat wurde Beethoven getauft?","Dezember"],["Wie heißt ein berühmtes Klavierstück Beethovens?","Elise"]],answer:"FRIEDRICH · RHEIN · EROICA · URAUFFÜHRUNG · DEZEMBER · ELISE",hint:"Die Antworten findest du in den Texten oder kannst sie daraus ableiten. Die Anfangsbuchstaben ergeben F – R – E – U – D – E.",success:"Die Erinnerungen sind vollständig! Die Musikgeschichte ist gerettet.",xp:30}
+ ]}
+];
+let state={name:"Zeitreisende/r",done:[],xp:0,unlocked:0,activeLevel:0,activeTask:0,hints:0};
+let currentAnswer=null,orderSelection=[],feedbackOk=false;
+function load(){try{const s=JSON.parse(localStorage.getItem("musicalQuestSave"));if(s)state={...state,...s}}catch(e){}}
+function save(){localStorage.setItem("musicalQuestSave",JSON.stringify(state));updateStats()}
+function updateStats(){document.getElementById("xpPill").textContent="⭐ "+state.xp+" XP";document.getElementById("fragmentPill").textContent="🎼 "+state.unlocked+" / 5 Fragmente"}
+function startGame(){const n=document.getElementById("playerName").value.trim();if(n)state.name=n;document.getElementById("intro").classList.add("hidden");document.getElementById("hero").classList.add("hidden");document.getElementById("mapPanel").classList.remove("hidden");document.getElementById("welcome").textContent="Gute Reise, "+state.name+"!";save();renderMap()}
+function renderMap(){updateStats();const done=state.done.length;document.getElementById("overallProgress").style.width=(done/15*100)+"%";document.getElementById("progressText").textContent=done+" von 15 Aufgaben geschafft";const grid=document.getElementById("levelGrid");grid.innerHTML="";levels.forEach((l,i)=>{const b=document.createElement("button");b.className="level-card";b.disabled=i>state.unlocked;b.innerHTML=`<span class="level-icon">${i<=state.unlocked?l.icon:"🔒"}</span><strong>Level ${i+1}: ${l.name}</strong><div class="muted">${l.place}</div><div class="small" style="margin-top:8px">${i<state.unlocked?"✓ Abgeschlossen":i===state.unlocked?"Jetzt spielen":"Noch gesperrt"}</div>`;b.onclick=()=>openLevel(i);grid.appendChild(b)});const badges=document.getElementById("badgeRow");badges.innerHTML=levels.map((l,i)=>`<span class="badge">${i<state.unlocked?"🏅":"🔒"} ${l.fragment}</span>`).join("");if(state.unlocked===5)document.getElementById("finalPanel").classList.remove("hidden")}
+function openLevel(i){if(i>0){state.pendingLevel=i;document.getElementById("mapPanel").classList.add("hidden");document.getElementById("gatePanel").classList.remove("hidden");document.getElementById("gateTitle").textContent="Tor zu: "+levels[i].name;document.getElementById("gateStory").innerHTML="Du hast das vorherige Gebiet gemeistert. Gib das Lösungswort ein, das dir am Ende von <strong>"+levels[i-1].name+"</strong> angezeigt wurde.";document.getElementById("gateInput").value="";document.getElementById("gateFeedback").innerHTML="";return}state.activeLevel=i;state.activeTask=0;document.getElementById("mapPanel").classList.add("hidden");document.getElementById("gamePanel").classList.remove("hidden");renderTask()}
+function checkGate(){const i=state.pendingLevel;const val=document.getElementById("gateInput").value;const fb=document.getElementById("gateFeedback");if(normalize(val)===normalize(levels[i-1].gateWord)){document.getElementById("gatePanel").classList.add("hidden");state.activeLevel=i;state.activeTask=0;document.getElementById("gamePanel").classList.remove("hidden");renderTask()}else{fb.innerHTML='<div class="feedback bad">Das Passwort stimmt noch nicht. Schau auf das Lösungswort am Ende des vorherigen Gebiets.</div>'}}
+function taskKey(){return state.activeLevel+"-"+state.activeTask}
+function renderTask(){const l=levels[state.activeLevel],t=l.tasks[state.activeTask];currentAnswer=null;orderSelection=[];feedbackOk=state.done.includes(taskKey());state.hints=0;
+ document.getElementById("levelEyebrow").textContent="LEVEL "+(state.activeLevel+1)+" · "+l.place;document.getElementById("taskTitle").textContent=t.title;document.getElementById("taskCounter").textContent="Aufgabe "+(state.activeTask+1)+" / 3";document.getElementById("taskStory").innerHTML="<strong>"+l.name+".</strong> "+t.story+"<br><br>"+t.prompt;document.getElementById("taskDots").innerHTML=l.tasks.map((x,i)=>`<span class="mapdot ${i<state.activeTask||state.done.includes(state.activeLevel+"-"+i)?"done":i===state.activeTask?"current":""}">${i+1}</span>`).join("");document.getElementById("feedback").innerHTML="";document.getElementById("nextActions").classList.toggle("hidden",!feedbackOk);document.getElementById("checkBtn").disabled=feedbackOk;document.getElementById("hintBtn").disabled=feedbackOk;renderBody(t);if(feedbackOk){document.getElementById("feedback").innerHTML='<div class="feedback good">✓ Diese Aufgabe hast du bereits gelöst.</div>'}}
+function renderBody(t){const body=document.getElementById("taskBody");body.innerHTML="";const el=(tag,cls,txt)=>{const x=document.createElement(tag);if(cls)x.className=cls;if(txt!==undefined)x.textContent=txt;return x};
+ if(t.type==="scramble"){body.append(el("div","story",t.letters));const inp=el("input");inp.type="text";inp.id="answerInput";inp.placeholder="Lösungswort eingeben";body.append(inp)}
+ if(t.type==="match"){t.pairs.forEach((p,i)=>{const row=el("div","option");row.style.display="grid";row.style.gridTemplateColumns="1fr 1fr";const left=el("strong","",p[0]);const sel=el("select");sel.id="match"+i;sel.style.cssText="width:100%;padding:8px;border-radius:8px;background:#fff2cf;color:#172b35";sel.innerHTML='<option value="">Zuordnen …</option>'+t.pairs.map(q=>`<option>${q[1]}</option>`).join("");row.append(left,sel);body.append(row)})}
+ if(t.type==="order"){const box=el("div","");const shuffled=t.items.map((v,i)=>({v,i})).sort(()=>0.5-Math.random());shuffled.forEach(o=>{const b=el("button","option",o.v);b.type="button";b.style.width="100%";b.dataset.idx=o.i;b.onclick=()=>{if(orderSelection.includes(o.i))return;orderSelection.push(o.i);b.style.borderColor="#f2c45e";b.style.background="#416b57";b.disabled=true;document.getElementById("orderResult").textContent="Deine Reihenfolge: "+orderSelection.map(i=>t.items[i]).join(" → ")};box.append(b)});const result=el("div","feedback small","Deine Reihenfolge: Noch keine Auswahl");result.id="orderResult";body.append(box,result)}
+ if(t.type==="image"){t.choices.forEach(c=>{const label=el("label","option");const inp=el("input");inp.type="checkbox";inp.value=c;label.append(inp,el("span","",c));body.append(label)})}
+ if(t.type==="code"||t.type==="cipher"){if(t.choices)t.choices.forEach(c=>body.append(el("div","option",c)));if(t.cipher)body.append(el("div","story",t.cipher));const inp=el("input");inp.type="text";inp.id="answerInput";inp.placeholder="Code eingeben";body.append(inp)}
+ if(t.type==="decision"){if(t.choices.length && typeof t.choices[0]==="string" && t.correct instanceof Array){t.choices.forEach(c=>{const label=el("label","option");const inp=el("input");inp.type="checkbox";inp.value=c;label.append(inp,el("span","",c));body.append(label)})}else t.choices.forEach(c=>{const label=el("label","option");const inp=el("input");inp.type="radio";inp.name="decision";inp.value=c;label.append(inp,el("span","",c));body.append(label)})}
+ if(t.type==="truefalse"){t.statements.forEach((s,i)=>{const row=el("div","option");row.style.display="block";row.append(el("div","",s[0]));const sel=el("select");sel.id="tf"+i;sel.style.cssText="margin-top:7px;padding:7px;border-radius:7px;background:#fff2cf;color:#172b35";sel.innerHTML='<option value="">Bitte wählen</option><option value="true">Richtig</option><option value="false">Falsch</option>';row.append(sel);body.append(row)})}
+ if(t.type==="fill"){body.append(el("div","story",t.fillText));body.append(el("p","small","Wortbank: "+t.wordbank.join(" · ")));for(let i=0;i<3;i++){const inp=el("input");inp.type="text";inp.id="fill"+i;inp.placeholder="Lücke "+(i+1);inp.style.margin="5px 0";body.append(inp)}}
+ if(t.type==="final"){t.questions.forEach((q,i)=>{const wrap=el("div","");wrap.style.margin="12px 0";wrap.append(el("strong","",`${i+1}. ${q[0]}`));const inp=el("input");inp.type="text";inp.id="final"+i;inp.placeholder="Deine Antwort";wrap.append(inp);body.append(wrap)})}
+}
+function normalize(s){return (s||"").toString().trim().toLocaleUpperCase("de-DE").replace(/[Ä]/g,"AE").replace(/[Ö]/g,"OE").replace(/[Ü]/g,"UE").replace(/ß/g,"SS").replace(/\s+/g," ")}
+function checkAnswer(){const t=levels[state.activeLevel].tasks[state.activeTask];let ok=false,answer="";
+ if(t.type==="scramble"||t.type==="code"||t.type==="cipher"){answer=document.getElementById("answerInput")?.value||"";ok=normalize(answer)===normalize(t.answer)}
+ if(t.type==="match"){const vals=t.pairs.map((p,i)=>p[0]+"|"+(document.getElementById("match"+i)?.value||""));answer=vals.join(";");ok=vals.every((v,i)=>v===t.answer.split(";")[i])}
+ if(t.type==="order"){answer=orderSelection.join(",");ok=JSON.stringify(orderSelection)===JSON.stringify(t.correctOrder)}
+ if(t.type==="image"||t.type==="decision"&&Array.isArray(t.correct)){const vals=[...document.querySelectorAll('#taskBody input[type=checkbox]:checked')].map(x=>x.value).sort();answer=vals.join("|");const expected=t.correct.slice().sort();ok=JSON.stringify(vals)===JSON.stringify(expected)}
+ if(t.type==="decision"&&!Array.isArray(t.correct)){answer=document.querySelector('input[name="decision"]:checked')?.value||"";ok=answer===t.correct}
+ if(t.type==="truefalse"){const vals=t.statements.map((s,i)=>document.getElementById("tf"+i)?.value||"");answer=vals.join("|");ok=vals.every((v,i)=>v!==""&&v===String(t.statements[i][1]))}
+ if(t.type==="fill"){const vals=[0,1,2].map(i=>document.getElementById("fill"+i)?.value||"");answer=vals.join("|");ok=vals.every((v,i)=>normalize(v)===normalize(t.answer.split("|")[i]))}
+ if(t.type==="final"){const vals=t.questions.map((q,i)=>document.getElementById("final"+i)?.value||"");answer=vals.join("|");ok=vals.every((v,i)=>normalize(v)===normalize(t.questions[i][1]))}
+ const fb=document.getElementById("feedback");if(ok){feedbackOk=true;if(!state.done.includes(taskKey())){state.done.push(taskKey());state.xp+=t.xp}document.getElementById("checkBtn").disabled=true;document.getElementById("hintBtn").disabled=true;document.getElementById("nextActions").classList.remove("hidden");fb.innerHTML=`<div class="feedback good"><strong>✓ Geschafft!</strong><br>${t.success}<br><span class="small">+${t.xp} XP</span></div>`;if(state.activeTask===2&&state.activeLevel===state.unlocked){state.unlocked=Math.min(5,state.unlocked+1);if(state.activeLevel<4){fb.innerHTML+=`<div class="feedback"><strong>🔑 Lösungswort für das nächste Zeittor:</strong><br><span style="font-size:24px;color:#f2c45e;font-weight:900;letter-spacing:3px">${levels[state.activeLevel].gateWord}</span><br><span class="small">Merke dir dieses Wort. Du brauchst es, um das nächste Gebiet zu betreten.</span></div>`}else{fb.innerHTML+=`<div class="feedback"><strong>🏆 Das finale Lösungswort lautet:</strong><br><span style="font-size:24px;color:#f2c45e;font-weight:900;letter-spacing:3px">FREUDE</span></div>`}}save()}else{fb.innerHTML='<div class="feedback bad"><strong>Noch nicht ganz!</strong><br>Prüfe deine Antwort und lies den Text noch einmal. Du kannst es erneut versuchen.</div>'}
+}
+function showHint(){const t=levels[state.activeLevel].tasks[state.activeTask];state.hints++;document.getElementById("feedback").innerHTML=`<div class="feedback"><strong>💡 Tipp ${state.hints}</strong><br>${t.hint}</div>`}
+function nextTask(){if(state.activeTask<2){state.activeTask++;renderTask()}else{document.getElementById("gamePanel").classList.add("hidden");if(state.unlocked===5){document.getElementById("finalPanel").classList.remove("hidden");document.getElementById("finalStats").innerHTML=`<p>⭐ ${state.xp} Erfahrungspunkte</p><p>🎼 5 von 5 Musikfragmenten</p><p>🏅 5 Gebiete gemeistert</p>`}else{document.getElementById("mapPanel").classList.remove("hidden");renderMap()}}}
+function backToMap(){document.getElementById("gamePanel").classList.add("hidden");document.getElementById("gatePanel").classList.add("hidden");document.getElementById("finalPanel").classList.add("hidden");document.getElementById("mapPanel").classList.remove("hidden");renderMap()}
+function resetGame(){if(confirm("Möchtest du wirklich den gesamten Spielstand auf diesem Gerät löschen?")){localStorage.removeItem("musicalQuestSave");state={name:"Zeitreisende/r",done:[],xp:0,unlocked:0,activeLevel:0,activeTask:0,hints:0};document.getElementById("mapPanel").classList.add("hidden");document.getElementById("hero").classList.remove("hidden");document.getElementById("intro").classList.remove("hidden");document.getElementById("playerName").value="";updateStats()}}
+load();updateStats();
+if(state.done.length){document.getElementById("hero").classList.add("hidden");document.getElementById("intro").classList.add("hidden");document.getElementById("mapPanel").classList.remove("hidden");document.getElementById("welcome").textContent="Willkommen zurück, "+state.name+"!";renderMap()}
+</script>
+</body>
+</html>
